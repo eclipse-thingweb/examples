@@ -1,0 +1,16 @@
+{
+  "td": "elsys-ers-display-co2-lite.td.json",
+  "description": "ELSYS Display CO2 Lite sensor uplinks using the generic ELSYS type tags.",
+  "vectors": [
+    {
+      "name": "indoor_climate_and_battery",
+      "payload": "0100DB022D060320070DBB",
+      "expected": { "temperature": 21.9, "humidity": 45, "co2": 800, "vdd": 3515 }
+    },
+    {
+      "name": "reordered_subset_with_negative_temperature",
+      "payload": "06025801FFCE",
+      "expected": { "co2": 600, "temperature": -5 }
+    }
+  ]
+}
