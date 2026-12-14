@@ -17,7 +17,7 @@
   "@type": ["Thing", "brick:Sensor_Equipment"],
   "id": "urn:dev:mclimate:motion_sensor",
   "title": "MClimate PIR mini",
-  "description": "PIR occupancy, motion count and indoor climate from the 10-byte keepalive (0x01). For uplinks prefixed by notifications or command responses, use the vendor decoder or pass only the trailing 10-byte keepalive to this mapping.",
+  "description": "PIR occupancy, motion count and indoor climate from the 10-byte keepalive (0x01) on fPort 2. For uplinks prefixed by notifications or command responses, use the vendor decoder or pass only the trailing 10-byte keepalive to this mapping.",
   "securityDefinitions": {
     "otaa_sc": {
       "scheme": "apikey",
@@ -35,7 +35,7 @@
   "schema:mpn": "MC-LW-PIR-MINI-01-BI",
   "lorav:region": "EU868",
   "lorav:frequencyPlan": "EU_863_870",
-  "lorav:payloadLayout": "fixed",
+  "lorav:payloadLayout": "ports",
   "lorav:defaultEventingFrequencyMinutes": 10,
   "brick:hasLocation": { "@id": "urn:example:location:TTC_fair" },
   "brick:hasPoint": [
@@ -52,6 +52,7 @@
         "href": "uplink",
         "op": ["subscribeevent", "unsubscribeevent"],
         "lorav:byteOffset": 0,
+        "lorav:fPort": 2,
         "lorav:wireType": "u8"
       }]
     },
@@ -71,6 +72,7 @@
         "href": "uplink",
         "op": ["subscribeevent", "unsubscribeevent"],
         "lorav:byteOffset": 1,
+        "lorav:fPort": 2,
         "lorav:wireType": "u16",
         "lorav:bitmask": "0x03FF",
         "lorav:derived": { "transform": [{"add": -400}, {"div": 10}] }
@@ -94,6 +96,7 @@
         "href": "uplink",
         "op": ["subscribeevent", "unsubscribeevent"],
         "lorav:byteOffset": 3,
+        "lorav:fPort": 2,
         "lorav:wireType": "u8",
         "lorav:derived": { "transform": [{"mult": 10000}, {"div": 256}, {"add": 0.5}, {"op": "floor"}, {"div": 100}] }
       }]
@@ -106,6 +109,7 @@
         "href": "uplink",
         "op": ["subscribeevent", "unsubscribeevent"],
         "lorav:byteOffset": 4,
+        "lorav:fPort": 2,
         "lorav:wireType": "u16",
         "lorav:bitmask": "0xFFFF"
       }]
@@ -118,6 +122,7 @@
         "href": "uplink",
         "op": ["subscribeevent", "unsubscribeevent"],
         "lorav:byteOffset": 4,
+        "lorav:fPort": 2,
         "lorav:wireType": "u16",
         "lorav:bitmask": "0xFFFF",
         "lorav:derived": { "transform": [{"clamp": [65530, 65535]}, {"add": -65530}, {"round": 0}] },
@@ -149,6 +154,7 @@
         "href": "uplink",
         "op": ["subscribeevent", "unsubscribeevent"],
         "lorav:byteOffset": 6,
+        "lorav:fPort": 2,
         "lorav:wireType": "number",
         "lorav:derived": {
           "ref": "$rawLux",
@@ -170,6 +176,7 @@
         "href": "uplink",
         "op": ["subscribeevent", "unsubscribeevent"],
         "lorav:byteOffset": 6,
+        "lorav:fPort": 2,
         "lorav:wireType": "u8",
         "lorav:presentWhen": { "field": "frameType", "value": 1 },
         "lorav:slot": 0,
@@ -185,6 +192,7 @@
         "href": "uplink",
         "op": ["subscribeevent", "unsubscribeevent"],
         "lorav:byteOffset": 7,
+        "lorav:fPort": 2,
         "lorav:wireType": "u8",
         "lorav:presentWhen": { "field": "frameType", "value": 1 },
         "lorav:slot": 1,
@@ -200,6 +208,7 @@
         "href": "uplink",
         "op": ["subscribeevent", "unsubscribeevent"],
         "lorav:byteOffset": 8,
+        "lorav:fPort": 2,
         "lorav:wireType": "u16",
         "lorav:presentWhen": { "field": "frameType", "value": 1 },
         "lorav:slot": 2

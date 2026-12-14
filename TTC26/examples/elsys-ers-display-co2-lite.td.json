@@ -17,7 +17,7 @@
   "@type": ["Thing", "brick:Sensor_Equipment"],
   "id": "urn:dev:elsys_ers",
   "title": "ELSYS ERS Display CO2 Lite",
-  "description": "Indoor e-paper display sensor reporting temperature, relative humidity, CO2 concentration and battery voltage. Each reading has its own one-byte type tag; not every uplink contains every reading.",
+  "description": "Indoor e-paper display sensor reporting temperature, relative humidity, CO2 concentration and battery voltage on fPort 5. Each reading has its own one-byte type tag; not every uplink contains every reading.",
   "securityDefinitions": {
     "otaa_sc": {
       "scheme": "apikey",
@@ -61,6 +61,7 @@
         "href": "uplink",
         "op": ["subscribeevent", "unsubscribeevent"],
         "lorav:tag": [1],
+        "lorav:fPort": 5,
         "lorav:wireType": "s16",
         "lorav:endian": "big",
         "lorav:divisor": 10
@@ -83,6 +84,7 @@
         "href": "uplink",
         "op": ["subscribeevent", "unsubscribeevent"],
         "lorav:tag": [2],
+        "lorav:fPort": 5,
         "lorav:wireType": "u8"
       }]
     },
@@ -101,6 +103,7 @@
         "href": "uplink",
         "op": ["subscribeevent", "unsubscribeevent"],
         "lorav:tag": [6],
+        "lorav:fPort": 5,
         "lorav:wireType": "u16",
         "lorav:endian": "big"
       }]
@@ -118,6 +121,7 @@
         "href": "uplink",
         "op": ["subscribeevent", "unsubscribeevent"],
         "lorav:tag": [7],
+        "lorav:fPort": 5,
         "lorav:wireType": "u16",
         "lorav:endian": "big"
       }]
