@@ -14,6 +14,10 @@ Devices:
   - Publish interval: 15 min
 - Netvox R718a
   - Publish interval: 60 min
+- [MClimate PIR mini](examples/mclimate-pir-mini.td.json)
+  - Publish interval: 10 min
+- [ELSYS ERS Display CO2 Lite](examples/elsys-ers-display-co2-lite.td.json)
+  - Publish interval: 10 min
 
 ### Keynote
 
